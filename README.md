@@ -1,69 +1,28 @@
-Hướng Dẫn Sử Dụng Mã Nguồn: Thuật Toán Dijkstra
-Tệp thuattoandijkstra.py cung cấp một bản triển khai gọn nhẹ và dễ hiểu của thuật toán Dijkstra bằng Python. Chương trình giúp tính toán và tìm ra đường đi ngắn nhất giữa các đỉnh trong một đồ thị (hoặc bản đồ) có trọng số.
+markdown_content = """# 🚀 Thuật Toán Dijkstra - Tìm Đường Đi Ngắn Nhất
 
-🛠 Yêu Cầu Hệ Thống
-Môi trường: Máy tính cần cài đặt Python 3.x.
+![Python Version](https://img.shields.io/badge/python-3.x-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-Thư viện: Không yêu cầu cài đặt thêm bất kỳ thư viện bên ngoài (third-party libraries) nào. Mã nguồn chỉ sử dụng thư viện heapq có sẵn trong thư viện tiêu chuẩn của Python.
+Dự án này cung cấp một bản triển khai thuật toán **Dijkstra** tối ưu bằng ngôn ngữ Python, sử dụng hàng đợi ưu tiên (`Min-Heap` thông qua thư viện `heapq`). Chương trình giúp tính toán khoảng cách ngắn nhất và tự động truy vết lộ trình chi tiết từ một đỉnh nguồn đến các đỉnh khác trong đồ thị có trọng số không âm.
 
-🚀 Cách Chạy Chương Trình
-Lưu đoạn mã vào một tệp với tên là thuattoandijkstra.py.
+---
 
-Mở Terminal (trên macOS/Linux) hoặc Command Prompt / PowerShell (trên Windows).
+## ✨ Tính Năng Nổi Bật
 
-Di chuyển đến thư mục chứa tệp mã nguồn.
+- **Hiệu năng tối ưu:** Tận dụng cấu trúc dữ liệu `Min-Heap` giúp giảm độ phức tạp thời gian xuống còn $O((V + E) \\log V)$, phù hợp cho các đồ thị có kích thước lớn.
+- **Cấu trúc dữ liệu trực quan:** Đồ thị đầu vào được biểu diễn dưới dạng từ điển lồng nhau (`nested dictionary`), giúp việc khai báo các đỉnh và trọng số cạnh trở nên rõ ràng, dễ hiểu.
+- **Tự động truy vết (Path Tracing):** Không chỉ trả về tổng chi phí/khoảng cách, thuật toán còn cung cấp chính xác chuỗi các nút cần đi qua từ điểm bắt đầu đến điểm đích.
 
-Chạy lệnh sau:
+---
 
-Bash
-python thuattoandijkstra.py
-Chương trình sẽ tự động thực thi với đồ thị mẫu đã cấu hình sẵn và in kết quả ra màn hình với giao diện dễ nhìn:
+## 🛠 Yêu Cầu Hệ Thống
 
-Plaintext
-==================================================
- TÌM ĐƯỜNG ĐI NGẮN NHẤT (THUẬT TOÁN DIJKSTRA)
-==================================================
-📍 Điểm bắt đầu: C
-🎯 Điểm đích:    E
---------------------------------------------------
-🛣️ Lộ trình: C ➔ A ➔ B ➔ E
-⏱️ Tổng chi phí: 5
-==================================================
-🧩 Cấu Trúc Mã Nguồn
-Mã nguồn được chia thành hai hàm chính nhằm tách biệt logic xử lý:
+- **Ngôn ngữ:** Python 3.6 trở lên.
+- **Thư viện:** Chỉ sử dụng thư viện tiêu chuẩn (`heapq`), hoàn toàn **không cần** cài đặt thêm bất kỳ gói mở rộng nào từ bên ngoài (`pip`).
 
-dijkstra_general(graph, start):
+---
 
-Chức năng: Thực hiện quá trình nới lỏng (relaxation) để tìm khoảng cách ngắn nhất từ start đến tất cả các đỉnh còn lại trong đồ thị.
+## 🚀 Hướng Dẫn Cài Đặt Và Chạy
 
-Trả về: Hai từ điển dist (chứa tổng chi phí ngắn nhất) và parent (lưu lại đỉnh liền trước để phục vụ việc truy vết).
-
-get_shortest_path(parent, start, target):
-
-Chức năng: Sử dụng từ điển parent sinh ra từ hàm trên để lần ngược lại từ đích về điểm xuất phát, qua đó xây dựng lên lộ trình cụ thể.
-
-Trả về: Danh sách các đỉnh biểu diễn lộ trình đi, hoặc một danh sách rỗng [] nếu không có đường nối.
-
-⚙️ Hướng Dẫn Tùy Chỉnh Bản Đồ
-Bạn có thể áp dụng thuật toán này vào bài toán thực tế của mình bằng cách thay đổi các biến ở phần cuối của mã (bên trong khối if __name__ == "__main__":).
-
-1. Thay Đổi Cấu Trúc Đồ Thị
-Đồ thị được thiết kế dưới dạng từ điển lồng nhau (nested dictionary), trong đó khóa (key) là tên đỉnh, và giá trị (value) là một từ điển chứa các đỉnh kề và trọng số tương ứng.
-
-Chỉnh sửa biến my_map để định nghĩa lại bản đồ:
-
-Python
-my_map = {
-    'Trạm 1': {'Trạm 2': 10, 'Trạm 3': 15},
-    'Trạm 2': {'Trạm 1': 10, 'Trạm 4': 12},
-    'Trạm 3': {'Trạm 1': 15, 'Trạm 4': 2},
-    'Trạm 4': {'Trạm 2': 12, 'Trạm 3': 2}
-}
-Lưu ý: Nếu đường đi là 2 chiều, bạn cần khai báo liên kết ở cả hai đỉnh (ví dụ: A -> B và B -> A).
-
-2. Thiết Lập Điểm Đi Và Đến
-Đổi giá trị chuỗi (string) của hai biến này sao cho khớp với tên các đỉnh đã khai báo trong bản đồ của bạn:
-
-Python
-diem_bat_dau = 'Trạm 1'
-diem_dich = 'Trạm 4'
+### 1. Tải mã nguồn về máy
+Bạn có thể sao chép trực tiếp nội dung tệp `thuattoandijkstra.py` hoặc tải về thông qua Git (nếu mã nguồn được đẩy lên kho lưu trữ):
