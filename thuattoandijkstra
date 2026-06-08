@@ -1,0 +1,93 @@
+import heapq
+
+def dijkstra_general(graph, start):
+    """
+    Hàm tính toán khoảng cách và lưu vết đường đi cho mọi bản đồ.
+    """
+    # Khởi tạo khoảng cách là vô cực, riêng điểm xuất phát là 0
+    dist = {node: float('inf') for node in graph}
+    dist[start] = 0
+    
+    # Từ điển lưu lại đỉnh liền trước để truy vết đường đi
+    parent = {node: None for node in graph}
+    
+    # Hàng đợi ưu tiên (Min-Heap)
+    pq = [(0, start)]
+    
+    while pq:
+        current_distance, u = heapq.heappop(pq)
+        
+        # Bỏ qua nếu khoảng cách lấy ra đã cũ (lớn hơn giá trị tốt nhất hiện tại)
+        if current_distance > dist[u]:
+            continue
+            
+        # Duyệt qua các đỉnh kề v và trọng số w từ đỉnh u
+        for v, weight in graph[u].items():
+            distance = current_distance + weight
+            
+            # Quá trình Nới lỏng (Relaxation): Cập nhật nếu tìm thấy đường ngắn hơn
+            if distance < dist[v]:
+                dist[v] = distance
+                parent[v] = u  # Ghi nhớ vết: để đến được v, ta đi từ u
+                heapq.heappush(pq, (distance, v))
+                
+    return dist, parent
+
+def get_shortest_path(parent, start, target):
+    """
+    Hàm truy vết từ điểm đích ngược về điểm bắt đầu để tạo lộ trình.
+    """
+    path = []
+    current = target
+    
+    # Lần ngược từ đích về gốc
+    while current is not None:
+        path.append(current)
+        current = parent[current]
+        
+    # Đảo ngược danh sách để có thứ tự đúng: Bắt đầu -> ... -> Đích
+    path.reverse()
+    
+    # Kiểm tra xem có thực sự tồn tại đường đi không
+    if path and path[0] == start:
+        return path
+    return []
+
+# ==========================================
+# CHẠY THỬ NGHIỆM VỚI BẢN ĐỒ BẤT KÌ
+# ==========================================
+if __name__ == "__main__":
+    # Bản đồ 
+    my_map = {
+        'A': {'B': 3, 'C': 1},
+        'B': {'A': 3, 'C': 7, 'D': 5, 'E': 1},
+        'C': {'A': 1, 'B': 7, 'D': 2},
+        'D': {'B': 5, 'C': 2, 'E': 7},
+        'E': {'B': 1, 'D': 7}
+    }
+
+    # Cài đặt điểm xuất phát và đích theo yêu cầu
+    diem_bat_dau = 'C'
+    diem_dich = 'E'
+
+    # 1. Chạy thuật toán
+    khoang_cach, luu_vet = dijkstra_general(my_map, diem_bat_dau)
+
+    # 2. Sinh ra lộ trình cụ thể
+    lo_trinh = get_shortest_path(luu_vet, diem_bat_dau, diem_dich)
+
+    # 3. Hiển thị kết quả ra màn hình
+    print("="*50)
+    print(" TÌM ĐƯỜNG ĐI NGẮN NHẤT (THUẬT TOÁN DIJKSTRA)")
+    print("="*50)
+    
+    if lo_trinh:
+        chuoi_lo_trinh = " ➔ ".join(lo_trinh)
+        print(f"📍 Điểm bắt đầu: {diem_bat_dau}")
+        print(f"🎯 Điểm đích:    {diem_dich}")
+        print("-" * 50)
+        print(f"🛣️ Lộ trình: {chuoi_lo_trinh}")
+        print(f"⏱️ Tổng chi phí: {khoang_cach[diem_dich]}")
+    else:
+        print(f"❌ Không tìm thấy đường đi nào từ {diem_bat_dau} đến {diem_dich}.")
+    print("="*50)
