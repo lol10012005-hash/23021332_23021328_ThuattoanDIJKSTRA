@@ -15,14 +15,7 @@ Thuật toán đặc biệt hữu ích khi được tích hợp vào các hệ t
 - [Tính năng nổi bật](#-tính-năng-nổi-bật)
 - [Yêu cầu hệ thống](#-yêu-cầu-hệ-thống)
 - [Cài đặt](#-cài-đặt)
-- [Hướng dẫn sử dụng](#-hướng-dẫn-sử-dụng)
-- [Ứng dụng thực tế: Điều hướng Robot](#-ứng-dụng-thực-tế-điều-hướng-robot)
-- [Phân tích hiệu năng](#-phân-tích-hiệu-năng)
-- [Đóng góp](#-đóng-góp)
-- [Tác giả](#-tác-giả)
-- [Giấy phép](#-giấy-phép)
 
----
 
 ## ✨ Tính năng nổi bật
 
@@ -45,5 +38,4 @@ Thuật toán đặc biệt hữu ích khi được tích hợp vào các hệ t
 Dự án không yêu cầu cài đặt qua `pip`. Bạn chỉ cần clone kho lưu trữ về máy:
 
 ```bash
-git clone [https://github.com/your-username/dijkstra-python.git](https://github.com/your-username/dijkstra-python.git)
-cd dijkstra-python
+
