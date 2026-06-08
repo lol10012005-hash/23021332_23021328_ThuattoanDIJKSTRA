@@ -1,28 +1,49 @@
-markdown_content = """# 🚀 Thuật Toán Dijkstra - Tìm Đường Đi Ngắn Nhất
+# 🚀 Dijkstra Pathfinding Algorithm
 
-![Python Version](https://img.shields.io/badge/python-3.x-blue.svg)
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
+![Algorithm](https://img.shields.io/badge/algorithm-Dijkstra-orange.svg)
+![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-Dự án này cung cấp một bản triển khai thuật toán **Dijkstra** tối ưu bằng ngôn ngữ Python, sử dụng hàng đợi ưu tiên (`Min-Heap` thông qua thư viện `heapq`). Chương trình giúp tính toán khoảng cách ngắn nhất và tự động truy vết lộ trình chi tiết từ một đỉnh nguồn đến các đỉnh khác trong đồ thị có trọng số không âm.
+Một bản triển khai gọn nhẹ, tối ưu và dễ dàng mở rộng của thuật toán Dijkstra bằng Python. Dự án này cung cấp bộ công cụ giúp tính toán khoảng cách ngắn nhất và truy vết lộ trình trong các đồ thị có trọng số không âm.
+
+Thuật toán đặc biệt hữu ích khi được tích hợp vào các hệ thống tự động hóa, quy hoạch quỹ đạo di chuyển, hoặc mô phỏng điều hướng.
 
 ---
 
-## ✨ Tính Năng Nổi Bật
-
-- **Hiệu năng tối ưu:** Tận dụng cấu trúc dữ liệu `Min-Heap` giúp giảm độ phức tạp thời gian xuống còn $O((V + E) \\log V)$, phù hợp cho các đồ thị có kích thước lớn.
-- **Cấu trúc dữ liệu trực quan:** Đồ thị đầu vào được biểu diễn dưới dạng từ điển lồng nhau (`nested dictionary`), giúp việc khai báo các đỉnh và trọng số cạnh trở nên rõ ràng, dễ hiểu.
-- **Tự động truy vết (Path Tracing):** Không chỉ trả về tổng chi phí/khoảng cách, thuật toán còn cung cấp chính xác chuỗi các nút cần đi qua từ điểm bắt đầu đến điểm đích.
-
----
-
-## 🛠 Yêu Cầu Hệ Thống
-
-- **Ngôn ngữ:** Python 3.6 trở lên.
-- **Thư viện:** Chỉ sử dụng thư viện tiêu chuẩn (`heapq`), hoàn toàn **không cần** cài đặt thêm bất kỳ gói mở rộng nào từ bên ngoài (`pip`).
+## 📑 Mục lục
+- [Tính năng nổi bật](#-tính-năng-nổi-bật)
+- [Yêu cầu hệ thống](#-yêu-cầu-hệ-thống)
+- [Cài đặt](#-cài-đặt)
+- [Hướng dẫn sử dụng](#-hướng-dẫn-sử-dụng)
+- [Ứng dụng thực tế: Điều hướng Robot](#-ứng-dụng-thực-tế-điều-hướng-robot)
+- [Phân tích hiệu năng](#-phân-tích-hiệu-năng)
+- [Đóng góp](#-đóng-góp)
+- [Tác giả](#-tác-giả)
+- [Giấy phép](#-giấy-phép)
 
 ---
 
-## 🚀 Hướng Dẫn Cài Đặt Và Chạy
+## ✨ Tính năng nổi bật
 
-### 1. Tải mã nguồn về máy
-Bạn có thể sao chép trực tiếp nội dung tệp `thuattoandijkstra.py` hoặc tải về thông qua Git (nếu mã nguồn được đẩy lên kho lưu trữ):
+* **Hiệu năng cao:** Sử dụng cấu trúc dữ liệu Hàng đợi ưu tiên (Min-Heap) thông qua thư viện `heapq` của Python, giúp tối ưu hóa thời gian tính toán.
+* **Truy vết lộ trình (Path Tracing):** Tự động lưu vết các đỉnh liền trước để xây dựng lộ trình chi tiết từ điểm xuất phát đến đích, thay vì chỉ trả về tổng chi phí.
+* **Mở rộng linh hoạt:** Cấu trúc dữ liệu đồ thị linh hoạt (Dictionary lồng nhau), dễ dàng tích hợp vào các mảng dữ liệu lớn hơn hoặc nhận dữ liệu đầu vào từ file JSON/CSV.
+* **Không phụ thuộc (Zero Dependencies):** Chỉ sử dụng thư viện tiêu chuẩn của Python.
+
+---
+
+## 🛠 Yêu cầu hệ thống
+
+* **Môi trường:** Python 3.6 trở lên.
+* **Hệ điều hành:** Đa nền tảng (Windows, macOS, Linux).
+
+---
+
+## ⚙️ Cài đặt
+
+Dự án không yêu cầu cài đặt qua `pip`. Bạn chỉ cần clone kho lưu trữ về máy:
+
+```bash
+git clone [https://github.com/your-username/dijkstra-python.git](https://github.com/your-username/dijkstra-python.git)
+cd dijkstra-python
